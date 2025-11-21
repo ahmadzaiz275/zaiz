@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up FC Mobile | Pembayaran Cepat</title>
+    <style>
+        /* Gaya CSS Sederhana untuk Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: aqua;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fdfbfd;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #71e1fd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Penting agar padding tidak melebarkan elemen */
+        }
+        .product-option {
+            border: 1px solid #88e3ff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .product-option:hover, .product-option.selected {
+            background-color: #e6f7ff;
+            border-color: #007bff;
+        }
+        .product-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>💸 ZASKSTORE</h1>
+
+        <form action="/process-payment" method="POST">
+            
+            <fieldset>
+                <legend><h3>1. Masukkan User ID</h3></legend>
+                <label for="user_id">ID Pengguna FC Mobile:</label>
+                <input type="text" id="user_id" name="user_id" placeholder="Cth: 123456789" required>
+            </fieldset>
+
+            <fieldset>
+                <legend><h3>2. Pilih Jumlah Points</h3></legend>
+                
+                <div class="product-option">
+                    <input type="radio" id="points_100" name="points_amount" value="100" required>
+                    <label for="points_100">500 FC Points - Rp 15.000</label>
+                </div>
+
+                 <div class="product-option">
+                    <input type="radio" id="points_100" name="points_amount" value="100" required>
+                    <label for="points_100">1000 FC Points - Rp 25.000</label>
+                </div>
+
+
+                <div class="product-option selected">
+                    <input type="radio" id="points_500" name="points_amount" value="500" checked>
+                    <label for="points_500">1200 FC Points - Rp 30.000</label>
+                </div>
+
+                <div class="product-option">
+                    <input type="radio" id="points_1200" name="points_amount" value="1200">
+                    <label for="points_1200">5000 FC Points - Rp 165.000</label>
+                </div>
+                
+            </fieldset>
+
+            <fieldset>
+                <legend><h3>3. Pilih Pembayaran</h3></legend>
+                <label for="payment_method">Metode Pembayaran:</label>
+                <select id="payment_method" name="payment_method" required>
+                    <option value="" disabled selected>Pilih Metode</option>
+                    <option value="bank_transfer">Transfer Bank (BCA/Mandiri)</option>
+                    <option value="e_wallet">E-Wallet (GoPay/OVO/dana)</option>
+                    <option value="pulsa">Pulsa (Telkomsel/XL)</option>
+                </select>
+            </fieldset>
+
+            <br>
+            <button type="submit">Lanjut ke Pembayaran</button> 
+        </form>
+        
+        <p style="text-align: center; margin-top: 15px; font-size: 0.9em; color: #666;">cuma simulasi. Pembayaran tidak akan diproses.</p>
+
+    </div>
+
+    <script>
+        // Script sederhana untuk menandai pilihan yang dipilih
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.product-option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    this.querySelector('input[type="radio"]').checked = true;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
